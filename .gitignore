@@ -3,3 +3,4 @@
 .omc/
 .taskmaster/
 .serena/
+.gemini/oauth_creds.json
