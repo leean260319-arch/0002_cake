@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>끼리끼리릭</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; touch-action: manipulation; user-select: none; }
+        :root { --primary: #6C5CE7; --background: #FFF5E6; --surface: #FFFFFF; --text-primary: #2D3436; --text-secondary: #636E72; --undo: #FDCB6E; --shuffle: #74B9FF; --restart: #FF7675; --hint: #55EFC4; --accent: #FD79A8; }
+        body { font-family: 'Inter', sans-serif; background: var(--background); min-height: 100vh; display: flex; justify-content: center; overflow: hidden; }
+        #app { width: 100%; max-width: 420px; height: 100vh; display: flex; flex-direction: column; background: var(--background); position: relative; }
+        #header { padding: 16px 20px; background: var(--surface); border-radius: 0 0 20px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .game-title { font-size: 22px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .game-title::before { content: '🍩'; font-size: 20px; }
+        .settings-btn { width: 32px; height: 32px; border: none; background: transparent; cursor: pointer; font-size: 20px; }
+        .header-stats { display: flex; justify-content: space-between; margin-bottom: 6px; }
+        .level-info, .score-info { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+        .empty-info { font-size: 11px; color: var(--text-secondary); }
+        .progress-bar { width: 100%; height: 6px; background: #E0E0E0; border-radius: 3px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--primary); border-radius: 3px; transition: width 0.3s; }
+        #game-area { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 16px; background: #FAFAFA; overflow-y: auto; overflow-x: hidden; }
+        #game-canvas { border-radius: 12px; background: #FFFFFF; display: block; border: 2px solid #6C5CE7; }
+        #action-bar { padding: 12px; background: var(--surface); border-radius: 20px 20px 0 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); display: flex; justify-content: center; gap: 10px; }
+        .action-btn { width: 52px; height: 52px; border: none; border-radius: 26px; cursor: pointer; font-size: 18px; transition: transform 0.2s; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .action-btn:active { transform: scale(0.95); }
+        .btn-undo { background: var(--undo); } .btn-shuffle { background: var(--shuffle); } .btn-restart { background: var(--restart); } .btn-hint { background: var(--hint); } .btn-settings { background: var(--primary); }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 100; backdrop-filter: blur(4px); }
+        .modal-overlay.active { display: flex; }
+        .modal { background: var(--surface); border-radius: 24px; padding: 28px; width: 90%; max-width: 340px; max-height: 80vh; text-align: center; animation: modalIn 0.3s; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
+        @keyframes modalIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .modal-title { font-size: 26px; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+        .modal-title::before { content: '🎉 '; }
+        .modal-title::after { content: ' 🎉'; }
+        .modal-stars { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; }
+        .star { font-size: 36px; color: #ddd; } .star.active { color: var(--undo); }
+        .modal-score { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 20px; }
+        .modal-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .modal-btn { padding: 12px 24px; border: none; border-radius: 24px; font-size: 15px; font-weight: 600; cursor: pointer; min-width: 100px; }
+        .btn-replay { background: var(--restart); color: white; } .btn-next { background: var(--primary); color: white; }
+        .pause-menu { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+        .pause-btn { padding: 12px; border: none; border-radius: 10px; font-size: 14px; cursor: pointer; }
+        .pause-btn.primary { background: var(--primary); color: white; } .pause-btn.secondary { background: var(--background); color: var(--text-primary); }
+        .level-container { margin-bottom: 16px; }
+        .level-page-info { font-size: 14px; color: var(--text-secondary); margin-bottom: 12px; }
+        .level-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+        .level-btn { aspect-ratio: 1; border-radius: 12px; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .level-btn:hover { opacity: 0.9; }
+        .level-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .level-nav-btn { padding: 8px 16px; border: none; border-radius: 8px; background: var(--primary); color: white; font-size: 12px; cursor: pointer; }
+        .level-nav-btn:disabled { background: #ddd; cursor: not-allowed; }
+        .settings-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+        .toggle { width: 44px; height: 24px; border-radius: 12px; position: relative; cursor: pointer; }
+        .toggle.on { background: var(--primary); } .toggle.off { background: #E0E0E0; }
+        .toggle div { width: 20px; height: 20px; background: white; border-radius: 10px; position: absolute; top: 2px; transition: all 0.2s; }
+        .toggle.on div { right: 2px; } .toggle.off div { left: 2px; }
+        .tutorial-container { text-align: left; margin-bottom: 16px; }
+        .tutorial-step { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+        .tutorial-icon { width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .tutorial-text { font-size: 13px; color: var(--text-primary); line-height: 1.4; }
+        .tutorial-canvas { width: 100%; height: 100px; background: var(--background); border-radius: 10px; margin-bottom: 14px; }
+        .tutorial-skip { background: transparent; border: none; color: var(--text-secondary); font-size: 12px; cursor: pointer; }
+        .tutorial-nav { display: flex; justify-content: space-between; align-items: center; }
+        .tutorial-dots { display: flex; gap: 6px; }
+        .tutorial-dot { width: 6px; height: 6px; border-radius: 3px; background: #ddd; }
+        .tutorial-dot.active { background: var(--primary); }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <audio id="bgm" loop style="display: none;"></audio>
+        <div id="header">
+            <div class="header-top">
+                <span class="game-title">끼리끼리릭</span>
+                <button class="settings-btn" id="settings-btn">⚙️</button>
+            </div>
+            <div class="header-stats">
+                <span class="level-info" id="level-display">LEVEL 1</span>
+                <span class="score-info" id="score-display">0 / 500</span>
+            </div>
+            <div class="header-stats">
+                <span class="empty-info" id="empty-display">Empty: 2/5</span>
+                <span class="empty-info" id="moves-display">Moves: 0 / 25</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 0%"></div></div>
+        </div>
+        <div id="game-area"><canvas id="game-canvas"></canvas></div>
+        <div id="action-bar">
+            <button class="action-btn btn-undo" id="undo-btn">💫</button>
+            <button class="action-btn btn-shuffle" id="shuffle-btn">🔄</button>
+            <button class="action-btn btn-restart" id="restart-btn">🍩</button>
+            <button class="action-btn btn-hint" id="hint-btn">💡</button>
+            <button class="action-btn btn-settings" id="action-settings-btn">✨</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="victory-modal">
+        <div class="modal">
+            <div class="modal-title">짝짝짝! 클리어!</div>
+            <div class="modal-stars"><span class="star active">⭐</span><span class="star active">⭐</span><span class="star active">⭐</span></div>
+            <div class="modal-score" id="final-score">Score: 500</div>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-replay" id="replay-btn">REPLAY</button>
+                <button class="modal-btn btn-next" id="next-btn">NEXT</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="fail-modal">
+        <div class="modal">
+            <div class="modal-title" style="color: #FF7675;">OUT OF MOVES!</div>
+            <div class="modal-score" id="fail-message">No more moves left</div>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-replay" id="fail-retry-btn">TRY AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="pause-modal">
+        <div class="modal">
+            <div class="modal-title">PAUSED</div>
+            <div class="pause-menu">
+                <button class="pause-btn primary" id="resume-btn">Resume</button>
+                <button class="pause-btn secondary" id="pause-restart-btn">Restart</button>
+                <button class="pause-btn secondary" id="pause-level-btn">Level Select</button>
+                <button class="pause-btn secondary" id="pause-howtoplay-btn">How to Play</button>
+                <button class="pause-btn secondary" id="pause-settings-btn">Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="tutorial-modal">
+        <div class="modal">
+            <div class="modal-title">HOW TO PLAY</div>
+            <canvas id="tutorial-canvas" class="tutorial-canvas"></canvas>
+            <div class="tutorial-container" id="tutorial-content"></div>
+            <div class="tutorial-nav">
+                <button class="tutorial-skip" id="tutorial-skip-btn">Skip</button>
+                <div class="tutorial-dots" id="tutorial-dots"></div>
+                <button class="modal-btn btn-next" id="tutorial-next-btn">NEXT</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="level-modal">
+        <div class="modal">
+            <div class="modal-title">SELECT LEVEL</div>
+            <div class="level-container">
+                <div class="level-page-info" id="level-page-info">1 - 50</div>
+                <div class="level-grid" id="level-grid"></div>
+                <div class="level-nav">
+                    <button class="level-nav-btn" id="level-prev-btn">◀ Prev</button>
+                    <button class="level-nav-btn" id="level-next-btn">Next ▶</button>
+                </div>
+            </div>
+            <button class="modal-btn btn-replay" id="level-back-btn" style="width:100%">BACK</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal">
+            <div class="modal-title">SETTINGS</div>
+            <div class="settings-row"><span>Sound</span><div class="toggle" id="sound-toggle"><div></div></div></div>
+            <div class="settings-row"><span>Vibration</span><div class="toggle on" id="vib-toggle"><div></div></div></div>
+            <div class="settings-row"><span>Show Hints</span><div class="toggle off" id="hint-toggle"><div></div></div></div>
+            <div style="font-size:11px;color:#B0B0B0;margin:14px 0">Version 1.0.0</div>
+            <button class="modal-btn btn-next" id="settings-back-btn" style="width:100%">BACK</button>
+        </div>
+    </div>
+
+    <script>
+    const CONFIG = {
+        canvasWidth: 360,
+        canvasHeight: 460,
+        plateRadius: 38,
+        cakeRadius: 9,
+        colors: {
+            strawberry: '#FF6B6B',
+            chocolate: '#8B4513',
+            vanilla: '#FFE4B5',
+            matcha: '#00B894',
+            blueberry: '#4169E1',
+            purple: '#9B59B6',
+            orange: '#E67E22',
+            cyan: '#00BCD4'
+        },
+        colorKeys: ['strawberry', 'chocolate', 'vanilla', 'matcha', 'blueberry', 'purple', 'orange', 'cyan']
+    };
+
+    let gameState = {
+        level: 1,
+        score: 0,
+        targetScore: 500,
+        moves: 0,
+        maxMoves: 25,
+        plates: [],
+        selectedPlate: null,
+        isAnimating: false,
+        emptyPlates: 2,
+        totalPlates: 5,
+        numColors: 3,
+        history: [],
+        hintsUsed: 0,
+        maxHints: 3,
+        flyingCakes: [],
+        soundEnabled: JSON.parse(localStorage.getItem('cakeSortSound')) !== false
+    };
+
+    const canvas = document.getElementById('game-canvas'), ctx = canvas.getContext('2d');
+    canvas.width = CONFIG.canvasWidth;
+    canvas.height = CONFIG.canvasHeight;
+
+    function calculatePlateSize() {
+        const n = gameState.plates.length || gameState.totalPlates;
+        if (n <= 5) return { radius: 38, spacing: 110, cakeRadius: 9 };
+        if (n <= 7) return { radius: 32, spacing: 95, cakeRadius: 8 };
+        if (n <= 9) return { radius: 28, spacing: 82, cakeRadius: 7 };
+        if (n <= 12) return { radius: 24, spacing: 72, cakeRadius: 6 };
+        return { radius: 20, spacing: 60, cakeRadius: 5 };
+    }
+    let plateSize;
+
+    function calculateCanvasSize() {
+        const n = gameState.plates.length || gameState.totalPlates;
+        const perRow = Math.ceil(Math.sqrt(n));
+        
+        // Calculate required height based on number of rows
+        let requiredHeight = perRow * 120 + 60;
+        
+        // Minimum height
+        const minHeight = 460;
+        const calculatedHeight = Math.max(minHeight, requiredHeight);
+        
+        return { width: CONFIG.canvasWidth, height: calculatedHeight };
+    }
+
+
+    function calculateDifficulty(level) {
+        // Colors: start at 3, increase every 50 levels, max 10
+        const numColors = Math.min(10, 3 + Math.floor((level - 1) / 50));
+        
+        // Empty plates: 2 at start, increase every 50 levels, max 4
+        const emptyPlates = Math.min(4, 2 + Math.floor((level - 1) / 50));
+        
+        const totalPlates = numColors + emptyPlates;
+        const maxMoves = Math.min(150, level * 5 + 20);
+        const targetScore = level * 100;
+        
+        return { numColors, totalPlates, maxMoves, targetScore, emptyPlates };
+    }
+
+    function initGame() {
+
+        const diff = calculateDifficulty(gameState.level);
+        gameState.numColors = diff.numColors;
+        gameState.totalPlates = diff.totalPlates;
+        gameState.maxMoves = diff.maxMoves;
+        gameState.targetScore = diff.targetScore;
+        gameState.emptyPlates = diff.emptyPlates;
+
+        
+        plateSize = calculatePlateSize();
+        
+        // Dynamically adjust canvas height based on number of plates
+        const canvasSize = calculateCanvasSize();
+        canvas.width = canvasSize.width;
+        canvas.height = canvasSize.height;
+        
+        generateSolvablePlates();
+        calculatePlatePositions();
+        gameState.history = [];
+        gameState.hintsUsed = 0;
+        gameState.moves = 0;
+        gameState.selectedPlate = null;
+        
+        render();
+        updateUI();
+    }
+
+    function generateSolvablePlates() {
+        const { numColors, emptyPlates } = calculateDifficulty(gameState.level);
+        const usedColors = CONFIG.colorKeys.slice(0, numColors);
+        
+        let allCakes = [];
+        for (let i = 0; i < 6; i++) {
+            usedColors.forEach(color => allCakes.push(color));
+        }
+        
+        for (let i = allCakes.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [allCakes[i], allCakes[j]] = [allCakes[j], allCakes[i]];
+        }
+        
+        let state = [];
+        const platesCount = numColors + emptyPlates;
+
+        let cakeIndex = 0;
+        
+        for (let i = 0; i < platesCount; i++) {
+            const plate = [];
+            if (i < numColors) {
+                for (let j = 0; j < 6 && cakeIndex < allCakes.length; j++) {
+                    plate.push(allCakes[cakeIndex++]);
+                }
+            }
+            state.push(plate);
+        }
+        
+        for (let pass = 0; pass < 40; pass++) {
+            const fromIdx = Math.floor(Math.random() * state.length);
+            const toIdx = Math.floor(Math.random() * state.length);
+            if (fromIdx !== toIdx && state[fromIdx].length > 0 && state[toIdx].length < 6) {
+                state[toIdx].push(state[fromIdx].pop());
+            }
+        }
+        
+        let completed = state.filter(p => p.length === 6 && p.every(c => c === p[0])).length;
+        let attempts = 0;
+        while (completed > 0 && attempts < 50) {
+            const completedIdx = state.findIndex(p => p.length === 6 && p.every(c => c === p[0]));
+            if (completedIdx !== -1) {
+                const cake = state[completedIdx].pop();
+                let moved = false;
+                const targets = state.map((_, i) => i).filter(i => i !== completedIdx && state[i].length < 6);
+                for (let target of targets) {
+                    const testPlate = [...state[target], cake];
+                    if (!(testPlate.length === 6 && testPlate.every(c => c === cake))) {
+                        state[target].push(cake);
+                        moved = true;
+                        break;
+                    }
+                }
+                if (!moved) state[completedIdx].push(cake);
+            }
+            completed = state.filter(p => p.length === 6 && p.every(c => c === p[0])).length;
+            attempts++;
+        }
+        
+        gameState.plates = state.map((cakes, i) => ({ cakes, x: 0, y: 0, visualY: 0 }));
+    }
+
+    function calculatePlatePositions() {
+        const n = gameState.plates.length;
+        const perRow = Math.ceil(Math.sqrt(n));
+        const { radius, spacing } = plateSize;
+        
+        gameState.plates.forEach((p, i) => {
+            p.x = (i % perRow) * spacing + spacing / 2;
+            p.y = Math.floor(i / perRow) * spacing + 40;
+            p.visualY = 0;
+        });
+    }
+
+    function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const { radius, cakeRadius: cRadius } = plateSize;
+        
+        gameState.plates.forEach((p, i) => {
+            const isSelected = gameState.selectedPlate === i;
+            const drawY = p.y + (p.visualY || 0);
+            
+            ctx.beginPath();
+            ctx.arc(p.x, drawY + 3, radius, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0,0,0,0.1)';
+            ctx.fill();
+            
+            ctx.beginPath();
+            ctx.arc(p.x, drawY, radius, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFF';
+            ctx.fill();
+            ctx.strokeStyle = isSelected ? '#6C5CE7' : '#E8E8E8';
+            ctx.lineWidth = isSelected ? 4 : 3;
+            ctx.stroke();
+            
+            if (p.cakes.length) {
+                drawCakes(p.x, drawY, p.cakes, cRadius);
+            } else {
+                // Draw visual indicator for empty plate
+                ctx.beginPath();
+                ctx.arc(p.x, drawY, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#D0D0D0';
+                ctx.fill();
+            }
+        });
+        
+        // Draw flying cakes
+        gameState.flyingCakes.forEach(fly => {
+            ctx.beginPath();
+            ctx.arc(fly.x, fly.y, cRadius + 2, 0, Math.PI * 2);
+            ctx.fillStyle = CONFIG.colors[fly.color];
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        });
+    }
+
+    function drawCakes(cx, cy, cakes, cRadius) {
+        const dr = 12;
+        cakes.forEach((c, i) => {
+            const angle = (i * 60 - 90) * Math.PI / 180;
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(angle) * dr, cy + Math.sin(angle) * dr, cRadius, 0, Math.PI * 2);
+            ctx.fillStyle = CONFIG.colors[c];
+            ctx.fill();
+        });
+    }
+
+    canvas.addEventListener('click', e => {
+        const r = canvas.getBoundingClientRect();
+        const x = (e.clientX - r.left) * (canvas.width / r.width);
+        const y = (e.clientY - r.top) * (canvas.height / r.height);
+        
+        let clicked = null;
+        const { radius } = plateSize;
+        gameState.plates.forEach((p, i) => {
+            if (Math.hypot(x - p.x, y - (p.y + (p.visualY || 0))) < radius) {
+                clicked = i;
+            }
+        });
+        
+        if (clicked !== null) handleClick(clicked);
+    });
+
+    function handleClick(idx) {
+        if (gameState.isAnimating) return;
+        
+        const plate = gameState.plates[idx];
+        
+        if (gameState.selectedPlate === null) {
+            if (plate.cakes.length > 0) {
+                gameState.selectedPlate = idx;
+                gsap.to(plate, { visualY: -10, duration: 0.15, onUpdate: render });
+            }
+        } else if (gameState.selectedPlate === idx) {
+            const p = gameState.plates[idx];
+            gsap.to(p, { visualY: 0, duration: 0.15, onUpdate: render, onComplete: () => {
+                p.visualY = 0;
+                render();
+            }});
+            gameState.selectedPlate = null;
+        } else {
+            tryMove(gameState.selectedPlate, idx);
+        }
+    }
+
+    function tryMove(from, to) {
+        const f = gameState.plates[from];
+        const t = gameState.plates[to];
+        const cake = f.cakes[f.cakes.length - 1];
+        
+        if (t.cakes.length >= 6 || (t.cakes.length > 0 && t.cakes[t.cakes.length - 1] !== cake)) {
+            shake(to);
+            return;
+        }
+        
+        // Count consecutive same-colored cakes at top of source
+        let consecutiveCount = 0;
+        for (let i = f.cakes.length - 1; i >= 0; i--) {
+            if (f.cakes[i] === cake) consecutiveCount++;
+            else break;
+        }
+        
+        // Calculate how many can fit in destination
+        const spaceAvailable = 6 - t.cakes.length;
+        const canMove = Math.min(consecutiveCount, spaceAvailable);
+        
+        if (canMove === 0) {
+            shake(to);
+            return;
+        }
+        
+        // If can move more than 1, use multi-move
+        if (canMove > 1) {
+            tryMoveMulti(from, to, canMove);
+        } else {
+            // Single move (original behavior)
+            gameState.isAnimating = true;
+            gameState.moves++;
+            
+            const cakeToDraw = f.cakes[f.cakes.length - 1];
+            f.cakes.pop();
+            t.cakes.push(cakeToDraw);
+            
+            gameState.history.push({ from, to, cake: cakeToDraw });
+            
+            gsap.to(f, { visualY: 0, duration: 0.15 });
+            
+            animateMove(from, to, cakeToDraw, () => {
+                gameState.isAnimating = false;
+                gameState.selectedPlate = null;
+                updateUI();
+                checkWin();
+                render();
+            });
+        }
+    }
+
+
+    function tryMoveMulti(from, to, count) {
+        const f = gameState.plates[from];
+        const t = gameState.plates[to];
+        
+        gameState.isAnimating = true;
+        gameState.moves++;
+        
+        // Get cakes to move
+        const cakesToMove = [];
+        for (let i = 0; i < count; i++) {
+            cakesToMove.push(f.cakes[f.cakes.length - 1]);
+            f.cakes.pop();
+        }
+        cakesToMove.forEach(cake => t.cakes.push(cake));
+        
+        // Save history
+        gameState.history.push({ from, to, cakes: cakesToMove });
+        
+        // Reset source visual
+        gsap.to(f, { visualY: 0, duration: 0.15 });
+        
+        // Animate with multi-cake effect
+        animateMultiMove(from, to, cakesToMove, () => {
+            gameState.isAnimating = false;
+            gameState.selectedPlate = null;
+            updateUI();
+            checkWin();
+            render();
+        });
+    }
+
+    function animateMove(fromIdx, toIdx, cake, cb) {
+        const from = gameState.plates[fromIdx];
+        const to = gameState.plates[toIdx];
+        
+        // Create flying cake
+        const fly = { 
+            x: from.x, 
+            y: from.y, 
+            color: cake,
+            progress: 0
+        };
+        gameState.flyingCakes.push(fly);
+        
+        // Animate flying cake from source to destination
+        gsap.to(fly, {
+            progress: 1,
+            duration: 0.4,
+            ease: 'cubic.inOut',
+            onUpdate: () => {
+                const startX = from.x;
+                const startY = from.y;
+                const endX = to.x;
+                const endY = to.y;
+                const midX = (startX + endX) / 2;
+                const midY = (startY + endY) / 2 - 60; // Arc height
+                
+                // Quadratic bezier curve
+                fly.x = Math.pow(1 - fly.progress, 2) * startX + 
+                        2 * (1 - fly.progress) * fly.progress * midX + 
+                        Math.pow(fly.progress, 2) * endX;
+                fly.y = Math.pow(1 - fly.progress, 2) * startY + 
+                        2 * (1 - fly.progress) * fly.progress * midY + 
+                        Math.pow(fly.progress, 2) * endY;
+                
+                render();
+            },
+            onComplete: () => {
+                gameState.flyingCakes = gameState.flyingCakes.filter(f => f !== fly);
+                gsap.to(to, { visualY: -10, duration: 0.15, onUpdate: render });
+                gsap.to(to, { visualY: 0, duration: 0.15, delay: 0.15, onUpdate: render, onComplete: cb });
+            }
+        });
+    }
+
+
+    function animateMultiMove(fromIdx, toIdx, cakes, cb) {
+        const from = gameState.plates[fromIdx];
+        const to = gameState.plates[toIdx];
+        
+        const count = cakes.length;
+        const duration = 0.3 + (count * 0.05);
+        const staggerDelay = 0.05;
+        
+        // Animate each cake with stagger effect
+        cakes.forEach((cake, idx) => {
+            setTimeout(() => {
+                const fly = { 
+                    x: from.x, 
+                    y: from.y, 
+                    color: cake,
+                    progress: 0
+                };
+                gameState.flyingCakes.push(fly);
+                
+                gsap.to(fly, {
+                    progress: 1,
+                    duration: duration,
+                    ease: 'cubic.inOut',
+                    onUpdate: () => {
+                        const startX = from.x;
+                        const startY = from.y;
+                        const endX = to.x;
+                        const endY = to.y;
+                        const midX = (startX + endX) / 2;
+                        const midY = (startY + endY) / 2 - 70; // Arc height
+                        
+                        // Quadratic bezier curve
+                        fly.x = Math.pow(1 - fly.progress, 2) * startX + 
+                                2 * (1 - fly.progress) * fly.progress * midX + 
+                                Math.pow(fly.progress, 2) * endX;
+                        fly.y = Math.pow(1 - fly.progress, 2) * startY + 
+                                2 * (1 - fly.progress) * fly.progress * midY + 
+                                Math.pow(fly.progress, 2) * endY;
+                        
+                        render();
+                    },
+                    onComplete: () => {
+                        gameState.flyingCakes = gameState.flyingCakes.filter(f => f !== fly);
+                        render();
+                        
+                        // Last cake triggers bounce and callback
+                        if (idx === count - 1) {
+                            const bounceHeight = -20 - (count * 4);
+                            gsap.fromTo(to, { visualY: bounceHeight }, { 
+                                visualY: 0, 
+                                duration: 0.4, 
+                                ease: 'elastic.out(1, 0.5)', 
+                                onUpdate: render, 
+                                onComplete: cb 
+                            });
+                        }
+                    }
+                });
+            }, idx * staggerDelay * 1000);
+        });
+    }
+
+    function shake(idx) {
+        const p = gameState.plates[idx];
+        const origX = p.x;
+        gsap.fromTo(p, { x: p.x - 4 }, { x: p.x + 4, duration: 0.05, repeat: 5, yoyo: true, onUpdate: render, onComplete: () => {
+            p.x = origX;
+            render();
+        }});
+    }
+
+    function checkWin() {
+        const completedPlates = gameState.plates.filter(p => p.cakes.length === 6 && p.cakes.every(c => c === p.cakes[0]));
+        
+        if (completedPlates.length === gameState.numColors) {
+            gameState.score = gameState.targetScore;
+            document.getElementById('victory-modal').classList.add('active');
+            document.getElementById('final-score').textContent = `Score: ${gameState.score}`;
+            return;
+        }
+        
+        if (gameState.moves >= gameState.maxMoves) {
+            document.getElementById('fail-modal').classList.add('active');
+            document.getElementById('fail-message').textContent = `${gameState.moves} moves used`;
+        }
+    }
+
+    function updateUI() {
+        document.getElementById('level-display').textContent = `LEVEL ${gameState.level}`;
+        document.getElementById('score-display').textContent = `${gameState.score} / ${gameState.targetScore}`;
+        document.getElementById('moves-display').textContent = `Moves: ${gameState.moves} / ${gameState.maxMoves}`;
+        document.getElementById('empty-display').textContent = `Empty: ${gameState.emptyPlates}/${gameState.totalPlates}`;
+        document.getElementById('progress-fill').style.width = `${Math.min(100, (gameState.score / gameState.targetScore) * 100)}%`;
+    }
+
+    function showHint() {
+        if (gameState.hintsUsed >= gameState.maxHints) return;
+        
+        const move = findBestMove();
+        if (!move) return;
+        
+        gameState.hintsUsed++;
+        
+        const p = gameState.plates[move.from];
+        gsap.fromTo(p, { visualY: -8 }, { visualY: -8, duration: 0.1, repeat: 3, yoyo: true, onUpdate: render });
+        
+        setTimeout(() => {
+            if (gameState.selectedPlate !== move.from) {
+                gameState.selectedPlate = move.from;
+                gsap.to(p, { visualY: -10, duration: 0.15, onUpdate: render });
+            }
+        }, 600);
+    }
+
+    function findBestMove() {
+        let best = null, bestScore = -Infinity;
+        
+        for (let from = 0; from < gameState.plates.length; from++) {
+            if (!gameState.plates[from].cakes.length) continue;
+            
+            const cake = gameState.plates[from].cakes.at(-1);
+            
+            for (let to = 0; to < gameState.plates.length; to++) {
+                if (from === to || gameState.plates[to].cakes.length >= 6) continue;
+                if (gameState.plates[to].cakes.length && gameState.plates[to].cakes.at(-1) !== cake) continue;
+                
+                let score = 0;
+                const testCakes = [...gameState.plates[to].cakes, cake];
+                
+                if (testCakes.length === 6 && testCakes.every(c => c === cake)) score += 100;
+                if (gameState.plates[to].cakes.length > 0) score += 10;
+                
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = { from, to };
+                }
+            }
+        }
+        
+        return best;
+    }
+
+    document.getElementById('undo-btn').onclick = () => {
+        if (!gameState.history.length || gameState.isAnimating) return;
+        const h = gameState.history.pop();
+        gameState.plates[h.to].cakes.pop();
+        gameState.plates[h.from].cakes.push(h.cake);
+        gameState.moves = Math.max(0, gameState.moves - 1);
+        updateUI();
+        render();
+    };
+
+    document.getElementById('shuffle-btn').onclick = () => { initGame(); };
+    document.getElementById('restart-btn').onclick = () => { initGame(); };
+    document.getElementById('hint-btn').onclick = showHint;
+
+    document.getElementById('settings-btn').onclick = () => document.getElementById('pause-modal').classList.add('active');
+    document.getElementById('action-settings-btn').onclick = () => document.getElementById('pause-modal').classList.add('active');
+
+    document.getElementById('resume-btn').onclick = () => document.getElementById('pause-modal').classList.remove('active');
+    document.getElementById('pause-restart-btn').onclick = () => { document.getElementById('pause-modal').classList.remove('active'); initGame(); };
+    document.getElementById('pause-level-btn').onclick = () => { document.getElementById('pause-modal').classList.remove('active'); showLevelSelect(); };
+    document.getElementById('pause-howtoplay-btn').onclick = () => { document.getElementById('pause-modal').classList.remove('active'); showTutorial(); };
+    document.getElementById('pause-settings-btn').onclick = () => { document.getElementById('pause-modal').classList.remove('active'); document.getElementById('settings-modal').classList.add('active'); };
+
+    document.getElementById('replay-btn').onclick = () => { document.getElementById('victory-modal').classList.remove('active'); initGame(); };
+    document.getElementById('next-btn').onclick = () => { document.getElementById('victory-modal').classList.remove('active'); gameState.level++; initGame(); };
+    document.getElementById('fail-retry-btn').onclick = () => { document.getElementById('fail-modal').classList.remove('active'); initGame(); };
+
+    document.getElementById('level-back-btn').onclick = () => document.getElementById('level-modal').classList.remove('active');
+    document.getElementById('settings-back-btn').onclick = () => document.getElementById('settings-modal').classList.remove('active');
+
+    ['sound', 'vib', 'hint'].forEach(id => {
+        const el = document.getElementById(id + '-toggle');
+        if (id === 'sound') {
+            // Initialize with saved state
+            if (gameState.soundEnabled) {
+                el.classList.add('on');
+                el.classList.remove('off');
+            } else {
+                el.classList.add('off');
+                el.classList.remove('on');
+            }
+            el.onclick = () => {
+                gameState.soundEnabled = !gameState.soundEnabled;
+                el.className = 'toggle ' + (gameState.soundEnabled ? 'on' : 'off');
+                localStorage.setItem('cakeSortSound', gameState.soundEnabled);
+                
+                const bgm = document.getElementById('bgm');
+                if (gameState.soundEnabled && bgm.src) {
+                    bgm.play().catch(e => console.log('음악 재생 오류:', e));
+                } else {
+                    bgm.pause();
+                }
+            };
+        } else {
+            el.onclick = () => { el.className = 'toggle ' + (el.className.includes('on') ? 'off' : 'on'); };
+        }
+    });
+
+    let levelPage = 0;
+    const levelsPerPage = 50;
+    const totalLevels = 5000;
+
+    function showLevelSelect() {
+        levelPage = Math.floor((gameState.level - 1) / levelsPerPage);
+        renderLevelPage();
+        document.getElementById('level-modal').classList.add('active');
+    }
+
+    function renderLevelPage() {
+        const g = document.getElementById('level-grid');
+        g.innerHTML = '';
+        
+        const start = levelPage * levelsPerPage + 1;
+        const end = Math.min(start + levelsPerPage - 1, totalLevels);
+        
+        document.getElementById('level-page-info').textContent = `${start} - ${end}`;
+        
+        for (let i = start; i <= end; i++) {
+            const b = document.createElement('div');
+            b.className = 'level-btn';
+            b.textContent = i;
+            b.onclick = () => {
+                gameState.level = i;
+                gameState.score = 0;
+                gameState.moves = 0;
+                document.getElementById('level-modal').classList.remove('active');
+                initGame();
+            };
+            g.appendChild(b);
+        }
+        
+        document.getElementById('level-prev-btn').disabled = levelPage === 0;
+        document.getElementById('level-next-btn').disabled = (levelPage + 1) * levelsPerPage >= totalLevels;
+    }
+
+    document.getElementById('level-prev-btn').onclick = () => { if (levelPage > 0) { levelPage--; renderLevelPage(); } };
+    document.getElementById('level-next-btn').onclick = () => { if ((levelPage + 1) * levelsPerPage < totalLevels) { levelPage++; renderLevelPage(); } };
+
+    const tutorialSteps = [
+        { 
+            title: "🎮 게임 시작", 
+            text: "케이크 소트는 색깔별로 분류하는 퍼즐 게임입니다. 모든 색상을 완성하면 클리어! 시작해볼까요?", 
+            color: "#6C5CE7", 
+            animation: "intro" 
+        },
+        { 
+            title: "1️⃣ 접시 선택하기", 
+            text: "접시를 탭하면 케이크가 떠올라요! 맨 위의 케이크를 옮길 수 있습니다.", 
+            color: "#6C5CE7", 
+            animation: "select" 
+        },
+        { 
+            title: "2️⃣ 케이크 이동하기", 
+            text: "선택한 접시에서 다른 접시로 탭하면, 케이크가 날아갑니다! 정말 멋진 애니메이션이에요.", 
+            color: "#FF7875", 
+            animation: "move" 
+        },
+        { 
+            title: "3️⃣ 색상 규칙", 
+            text: "⚠️ 중요: 같은 색상끼리만 쌓을 수 있어요.\n• 같은 색상 위에만 올릴 수 있음\n• 또는 비어있는 접시에 올릴 수 있음", 
+            color: "#00B894", 
+            animation: "valid" 
+        },
+        { 
+            title: "4️⃣ 빈 접시의 활용", 
+            text: "빈 접시는 임시 보관소예요! 색상을 정렬하다가 막힐 때, 빈 접시를 지혜롭게 사용하면 문제를 해결할 수 있습니다.", 
+            color: "#FDCB6E", 
+            animation: "empty" 
+        },
+        { 
+            title: "5️⃣ 접시 완성", 
+            text: "🎉 한 가지 색상의 케이크를 6개 모두 모으면 그 접시는 완성! 회색으로 바뀌어 완료를 나타냅니다.", 
+            color: "#FF6B6B", 
+            animation: "complete" 
+        },
+        { 
+            title: "6️⃣ 연속 이동 (보너스)", 
+            text: "💡 팁: 같은 색이 2개 이상 연결되어 있으면 한 번에 여러 개를 옮길 수 있어요! 효율적으로 플레이하세요.", 
+            color: "#55EFC4", 
+            animation: "multi" 
+        },
+        { 
+            title: "🏆 게임 목표", 
+            text: "모든 색상을 완성하면 클리어! 레벨이 올라갈수록 더 많은 색상과 복잡한 배치가 나타납니다. 도전해보세요!", 
+            color: "#A29BFE", 
+            animation: "goal" 
+        }
+    ];
+
+    let tutorialStep = 0;
+
+    function showTutorial() {
+        tutorialStep = 0;
+        updateTutorialContent();
+        document.getElementById('tutorial-modal').classList.add('active');
+    }
+
+    function updateTutorialContent() {
+        const step = tutorialSteps[tutorialStep];
+        const content = document.getElementById('tutorial-content');
+        const canvas = document.getElementById('tutorial-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Kill all previous animations
+        gsap.killTweensOf({});
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        const dotsContainer = document.getElementById('tutorial-dots');
+        dotsContainer.innerHTML = '';
+        tutorialSteps.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = 'tutorial-dot' + (i === tutorialStep ? ' active' : '');
+            dotsContainer.appendChild(dot);
+        });
+        
+        document.getElementById('tutorial-next-btn').textContent = tutorialStep === tutorialSteps.length - 1 ? 'START' : 'NEXT';
+        
+        content.innerHTML = `<div class="tutorial-step"><div class="tutorial-icon" style="background:${step.color}">${tutorialStep + 1}</div><div class="tutorial-text"><strong>${step.title}</strong><br>${step.text}</div></div>`;
+        
+        playTutorialAnimation(step.animation, ctx, canvas);
+    }
+
+    function playTutorialAnimation(type, ctx, canvas) {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        
+        if (type === 'intro') {
+            // Animated colorful cakes appearing
+            gsap.to({}, {
+                duration: 1.5,
+                onUpdate: function() {
+                    const progress = this.progress();
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    const colors = ['strawberry', 'matcha', 'blueberry', 'chocolate'];
+                    colors.forEach((color, i) => {
+                        const angle = (i * 90) * Math.PI / 180;
+                        const radius = 50;
+                        const x = cx + Math.cos(angle) * radius * progress;
+                        const y = cy + Math.sin(angle) * radius * progress;
+                        
+                        ctx.beginPath();
+                        ctx.arc(x, y, 12, 0, Math.PI * 2);
+                        ctx.fillStyle = CONFIG.colors[color];
+                        ctx.fill();
+                        ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    });
+                    
+                    // Center plate
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+                    ctx.fillStyle = '#E0E0E0';
+                    ctx.fill();
+                }
+            });
+        } else if (type === 'select') {
+            gsap.to({}, {
+                duration: 0.8,
+                onUpdate: function() {
+                    const progress = this.progress();
+                    const offsetY = progress < 0.5 ? -10 * (progress * 2) : -10 * (1 - (progress - 0.5) * 2);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.beginPath();
+                    ctx.arc(cx, cy + 3, 28, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(0,0,0,0.1)';
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(cx, cy + offsetY, 28, 0, Math.PI * 2);
+                    ctx.fillStyle = '#FFF';
+                    ctx.fill();
+                    ctx.strokeStyle = '#6C5CE7';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                }
+            });
+        } else if (type === 'move') {
+            gsap.to({}, {
+                duration: 1.2,
+                onUpdate: function() {
+                    const progress = this.progress();
+                    
+                    // Arc height for flying animation - plate radius is 28, so go higher
+                    const arcHeight = Math.sin(progress * Math.PI) * 80;
+                    const startX = cx - 50;
+                    const endX = cx + 50;
+                    const startY = cy - 25;  // Slightly above plate center
+                    const endY = cy - 25;
+                    const midX = (startX + endX) / 2;
+                    const midY = cy - 100;  // High arc point
+                    
+                    // Quadratic bezier curve
+                    const currentX = Math.pow(1 - progress, 2) * startX + 
+                                     2 * (1 - progress) * progress * midX + 
+                                     Math.pow(progress, 2) * endX;
+                    const currentY = Math.pow(1 - progress, 2) * startY + 
+                                     2 * (1 - progress) * progress * midY + 
+                                     Math.pow(progress, 2) * endY;
+                    
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    // Source plate
+                    ctx.beginPath();
+                    ctx.arc(cx - 50, cy, 28, 0, Math.PI * 2);
+                    ctx.fillStyle = '#FFF';
+                    ctx.fill();
+                    ctx.strokeStyle = '#E8E8E8';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    
+                    // Flying cake
+                    ctx.beginPath();
+                    ctx.arc(currentX, currentY, 7, 0, Math.PI * 2);
+                    ctx.fillStyle = CONFIG.colors.strawberry;
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    
+                    // Destination plate
+                    ctx.beginPath();
+                    ctx.arc(cx + 50, cy, 28, 0, Math.PI * 2);
+                    ctx.fillStyle = '#FFF';
+                    ctx.fill();
+                    ctx.strokeStyle = progress > 0.8 ? '#55EFC4' : '#E8E8E8';
+                    ctx.lineWidth = progress > 0.8 ? 3 : 2;
+                    ctx.stroke();
+                }
+            });
+        } else if (type === 'valid') {
+            ctx.beginPath();
+            ctx.arc(cx - 45, cy, 28, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFF';
+            ctx.fill();
+            ctx.strokeStyle = '#00B894';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(cx + 45, cy, 28, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFF';
+            ctx.fill();
+            ctx.strokeStyle = '#FF7675';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(cx - 45, cy, 7, 0, Math.PI * 2);
+            ctx.fillStyle = CONFIG.colors.strawberry;
+            ctx.fill();
+            ctx.font = 'bold 12px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#00B894';
+            ctx.fillText('✓', cx - 45, cy + 45);
+            ctx.fillStyle = '#FF7675';
+            ctx.fillText('✗', cx + 45, cy + 45);
+        } else if (type === 'empty') {
+            ctx.beginPath();
+            ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFF';
+            ctx.fill();
+            ctx.strokeStyle = '#FDCB6E';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+            ctx.fillStyle = '#D0D0D0';
+            ctx.fill();
+            ctx.font = 'bold 11px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FDCB6E';
+            ctx.fillText('💡 EMPTY', cx, cy + 45);
+        } else if (type === 'complete') {
+            gsap.to({}, {
+                duration: 1.2,
+                onUpdate: function() {
+                    const progress = this.progress();
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    // Draw a plate
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+                    ctx.fillStyle = '#FFF';
+                    ctx.fill();
+                    ctx.strokeStyle = '#FF6B6B';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                    
+                    // Draw 6 cakes filling up
+                    const numCakes = Math.floor(progress * 6);
+                    for (let j = 0; j < numCakes; j++) {
+                        const angle = (j * 60 - 90) * Math.PI / 180;
+                        ctx.beginPath();
+                        ctx.arc(cx + Math.cos(angle) * 10, cy + Math.sin(angle) * 10, 5, 0, Math.PI * 2);
+                        ctx.fillStyle = CONFIG.colors.strawberry;
+                        ctx.fill();
+                    }
+                    
+                    if (progress >= 0.95) {
+                        ctx.font = 'bold 16px Inter';
+                        ctx.fillStyle = '#FF6B6B';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('✨ COMPLETE ✨', cx, cy + 50);
+                    }
+                }
+            });
+        } else if (type === 'multi') {
+            // Multiple cakes flying at same time with stagger
+            gsap.to({}, {
+                duration: 1.0,
+                onUpdate: function() {
+                    const progress = this.progress();
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    // Source plate
+                    ctx.beginPath();
+                    ctx.arc(cx - 50, cy, 28, 0, Math.PI * 2);
+                    ctx.fillStyle = '#FFF';
+                    ctx.fill();
+                    ctx.strokeStyle = '#E8E8E8';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    
+                    // Draw 3 flying cakes
+                    for (let i = 0; i < 3; i++) {
+                        const staggerProgress = Math.max(0, progress - i * 0.15);
+                        if (staggerProgress > 0) {
+                            const startX = cx - 50;
+                            const endX = cx + 50;
+                            const startY = cy - 25;
+                            const endY = cy - 25;
+                            const midX = (startX + endX) / 2;
+                            const midY = cy - 100;
+                            
+                            const currentX = Math.pow(1 - staggerProgress, 2) * startX + 
+                                             2 * (1 - staggerProgress) * staggerProgress * midX + 
+                                             Math.pow(staggerProgress, 2) * endX;
+                            const currentY = Math.pow(1 - staggerProgress, 2) * startY + 
+                                             2 * (1 - staggerProgress) * staggerProgress * midY + 
+                                             Math.pow(staggerProgress, 2) * endY - (i * 8);
+                            
+                            ctx.beginPath();
+                            ctx.arc(currentX, currentY, 7, 0, Math.PI * 2);
+                            ctx.fillStyle = CONFIG.colors['strawberry'];
+                            ctx.fill();
+                            ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+                            ctx.lineWidth = 2;
+                            ctx.stroke();
+                        }
+                    }
+                    
+                    // Destination plate
+                    ctx.beginPath();
+                    ctx.arc(cx + 50, cy, 28, 0, Math.PI * 2);
+                    ctx.fillStyle = '#FFF';
+                    ctx.fill();
+                    ctx.strokeStyle = progress > 0.8 ? '#55EFC4' : '#E8E8E8';
+                    ctx.lineWidth = progress > 0.8 ? 3 : 2;
+                    ctx.stroke();
+                }
+            });
+        } else if (type === 'goal') {
+            gsap.to({}, {
+                duration: 1.5,
+                onUpdate: function() {
+                    const progress = this.progress();
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    const colors = ['strawberry', 'matcha', 'blueberry', 'chocolate'];
+                    const delay = Math.max(0, progress - 0.2);
+                    
+                    colors.forEach((color, i) => {
+                        const col = i % 2;
+                        const row = Math.floor(i / 2);
+                        const baseX = cx - 35 + col * 70;
+                        const baseY = cy - 20 + row * 40;
+                        
+                        const itemDelay = i * 0.1;
+                        const itemProgress = Math.max(0, delay - itemDelay) / 0.8;
+                        
+                        ctx.beginPath();
+                        ctx.arc(baseX, baseY, 20 * itemProgress, 0, Math.PI * 2);
+                        ctx.fillStyle = '#FFF';
+                        ctx.fill();
+                        ctx.strokeStyle = CONFIG.colors[color];
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                        
+                        if (itemProgress > 0.5) {
+                            for (let j = 0; j < 6; j++) {
+                                const angle = (j * 60 - 90) * Math.PI / 180;
+                                ctx.beginPath();
+                                ctx.arc(baseX + Math.cos(angle) * 8, baseY + Math.sin(angle) * 8, 3, 0, Math.PI * 2);
+                                ctx.fillStyle = CONFIG.colors[color];
+                                ctx.fill();
+                            }
+                        }
+                    });
+                    
+                    if (progress > 0.8) {
+                        ctx.font = 'bold 18px Inter';
+                        ctx.textAlign = 'center';
+                        ctx.fillStyle = '#6C5CE7';
+                        ctx.fillText('🏆 GOAL 🏆', cx, cy + 55);
+                    }
+                }
+            });
+        }
+    }
+
+    document.getElementById('tutorial-next-btn').onclick = () => {
+        if (tutorialStep < tutorialSteps.length - 1) {
+            tutorialStep++;
+            updateTutorialContent();
+        } else {
+            document.getElementById('tutorial-modal').classList.remove('active');
+            localStorage.setItem('cakeSortTutorial', 'true');
+        }
+    };
+
+    document.getElementById('tutorial-skip-btn').onclick = () => {
+        document.getElementById('tutorial-modal').classList.remove('active');
+        localStorage.setItem('cakeSortTutorial', 'true');
+    };
+
+    if (!localStorage.getItem('cakeSortTutorial')) {
+        showTutorial();
+    }
+    
+    // Initialize BGM
+    const bgm = document.getElementById('bgm');
+    // 배경음악 URL 설정 (mp3 파일 경로)
+    bgm.src = 'bgm.mp3';  // 같은 폴더에 bgm.mp3 파일을 추가해야 함
+    bgm.volume = 0.5;
+    
+    if (gameState.soundEnabled) {
+        bgm.play().catch(e => console.log('음악 재생 오류:', e));
+    }
+    
+    initGame();
+    </script>
+</body>
+</html>

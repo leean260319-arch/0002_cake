@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(echo:*)",
+      "Bash(uv run:*)",
+      "Bash(for f in oaisbatch oaischeck oaiscommand oaiscommit oaiscontext oaisdb oaisdev oaisdoc oaisenv oaisfix oaishelp oaishistory oaislib oaisplan oaisppt oaisprd oaisreport oaisstart oaisstop oaissync oaistest oaistodo oaisuser)",
+      "Bash(do if diff -q \"v/$f.md\" \"../0013_dualbranck/v/$f.md\")",
+      "Bash(then echo \"== v/$f.md\")",
+      "Bash(else echo \"!= v/$f.md \\(DIFF\\)\")",
+      "Bash(fi)",
+      "Bash(done)",
+      "WebFetch(domain:www.sungshin.ac.kr)",
+      "Skill(oaischeck)",
+      "mcp__plugin_serena_serena__list_dir",
+      "mcp__plugin_serena_serena__activate_project",
+      "mcp__plugin_serena_serena__get_symbols_overview",
+      "mcp__plugin_serena_serena__replace_content",
+      "mcp__plugin_serena_serena__read_file"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "enabledPlugins": {
+    "code-review@claude-plugins-official": true,
+    "commit-commands@claude-plugins-official": true,
+    "document-skills@anthropic-agent-skills": true,
+    "superpowers@superpowers-marketplace": true,
+    "frontend-design@claude-plugins-official": false,
+    "feature-dev@claude-plugins-official": false
+  },
+  "enabledMcpjsonServers": [
+    "sequential-thinking",
+    "taskmaster-ai",
+    "github",
+    "context7",
+    "memory"
+  ],
+  "enableAllProjectMcpServers": true
+}

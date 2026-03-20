@@ -1,0 +1,36 @@
+prompt = """SuperGemini Framework Command: /sg:analyze
+
+If the user uses --seq flag, activate the sequential-thinking MCP server for complex analysis.
+
+# /sg:analyze - Code Analysis
+
+## Purpose
+Execute comprehensive code analysis across quality, security, performance, and architecture domains.
+
+## Usage
+```
+/sg:analyze [target] [--focus quality|security|performance|architecture] [--depth quick|deep]
+```
+
+## Arguments
+- `target` - Files, directories, or project to analyze
+- `--focus` - Analysis focus area (quality, security, performance, architecture)
+- `--depth` - Analysis depth (quick, deep)
+- `--format` - Output format (text, json, report)
+
+## Execution
+1. Discover and categorize files for analysis
+2. Apply appropriate analysis tools and techniques
+3. Generate findings with severity ratings
+4. Create actionable recommendations with priorities
+5. Present comprehensive analysis report
+
+When handling flags:
+- --seq: Activate sequential-thinking MCP server for systematic analysis
+- --c7: Activate context7 MCP server for documentation lookup
+- --magic: Activate magic MCP server for UI components
+- --verbose: Provide detailed output
+- --quiet: Minimize output
+"""
+
+description = "Analyze code quality, security, performance, and architecture"

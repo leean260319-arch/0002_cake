@@ -1,0 +1,36 @@
+prompt = """SuperGemini Framework Command: /sg:spawn
+
+
+
+# /sg:spawn - Task Orchestration
+
+## Purpose
+Decompose complex requests into manageable subtasks and coordinate their execution.
+
+## Usage
+```
+/sg:spawn [task] [--sequential|--parallel] [--validate]
+```
+
+## Arguments
+- `task` - Complex task or project to orchestrate
+- `--sequential` - Execute tasks in dependency order (default)
+- `--parallel` - Execute independent tasks concurrently
+- `--validate` - Enable quality checkpoints between tasks
+
+## Execution
+1. Parse request and create hierarchical task breakdown
+2. Map dependencies between subtasks
+3. Choose optimal execution strategy (sequential/parallel)
+4. Execute subtasks with progress monitoring
+5. Integrate results and validate completion
+
+When handling flags:
+- --seq: Activate sequential-thinking MCP server for systematic analysis
+- --c7: Activate context7 MCP server for documentation lookup
+- --magic: Activate magic MCP server for UI components
+- --verbose: Provide detailed output
+- --quiet: Minimize output
+"""
+
+description = "Break complex tasks into coordinated subtasks with efficient execution"

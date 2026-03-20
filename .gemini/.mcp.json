@@ -1,0 +1,148 @@
+{
+  "serverConfig": {
+    "command": "cmd.exe",
+    "args": ["/c"]
+  },
+  "mcpServers": {
+    "desktop-commander": {
+      "command": "npx.cmd",
+      "args": ["@wonderwhy-er/desktop-commander@latest"]
+    },
+    "sequential-thinking": {
+      "command": "npx.cmd",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+    },
+    "Office-PowerPoint-MCP-Server": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@GongRzhe/Office-PowerPoint-MCP-Server",
+        "--key",
+        "70d9ffe5-d57f-423c-a147-2260cbb781e0"
+      ]
+    },
+    "context7-mcp": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@upstash/context7-mcp",
+        "--key",
+        "70d9ffe5-d57f-423c-a147-2260cbb781e0"
+      ]
+    },
+    "docfork-mcp": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@docfork/mcp",
+        "--key",
+        "70d9ffe5-d57f-423c-a147-2260cbb781e0"
+      ]
+    },
+    "exa": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "exa",
+        "--key",
+        "70d9ffe5-d57f-423c-a147-2260cbb781e0",
+        "--profile",
+        "present-goose-ZZdqq4"
+      ]
+    },
+    "paperswithcode": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@hbg/mcp-paperswithcode",
+        "--key",
+        "70d9ffe5-d57f-423c-a147-2260cbb781e0"
+      ]
+    },
+    "playwright-mcp": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@microsoft/playwright-mcp",
+        "--key",
+        "70d9ffe5-d57f-423c-a147-2260cbb781e0"
+      ]
+    },
+    "arxiv-paper-mcp": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@daheepk/arxiv-paper-mcp",
+        "--key",
+        "70d9ffe5-d57f-423c-a147-2260cbb781e0"
+      ]
+    },
+    "huggingface-mcp-server": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@shreyaskarnik/huggingface-mcp-server",
+        "--key",
+        "70d9ffe5-d57f-423c-a147-2260cbb781e0",
+        "--profile",
+        "present-goose-ZZdqq4"
+      ]
+    },
+    "mcpsemanticscholar": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@hamid-vakilzadeh/mcpsemanticscholar",
+        "--key",
+        "70d9ffe5-d57f-423c-a147-2260cbb781e0"
+      ]
+    },
+    "google": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@jiqingci/google",
+        "--key",
+        "70d9ffe5-d57f-423c-a147-2260cbb781e0"
+      ]
+    }
+  }
+}

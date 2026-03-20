@@ -1,0 +1,780 @@
+{
+  "version": "2.8",
+  "children": [
+    {
+      "type": "frame",
+      "id": "bi8Au",
+      "x": 0,
+      "y": 0,
+      "name": "Frame",
+      "clip": true,
+      "width": 800,
+      "height": 600,
+      "fill": "#FFFFFF",
+      "layout": "none"
+    },
+    {
+      "type": "frame",
+      "id": "ozw0s",
+      "x": 0,
+      "y": 0,
+      "name": " 끼리끼리릭 - Main Game",
+      "width": 360,
+      "height": 800,
+      "fill": "#FFF5E6",
+      "layout": "none",
+      "children": [
+        {
+          "type": "frame",
+          "id": "qf9NW",
+          "x": 0,
+          "y": 0,
+          "name": "header",
+          "width": 360,
+          "height": 140,
+          "fill": "#FFFFFF",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "c0BCH",
+              "name": "titleRow",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "fZ62O",
+                  "name": "charIcon",
+                  "fill": "#FD79A8",
+                  "width": 48,
+                  "height": 48
+                },
+                {
+                  "type": "text",
+                  "id": "x27TI",
+                  "name": "gameTitle",
+                  "fill": "#6C5CE7",
+                  "content": "끼리끼리릭",
+                  "fontFamily": "Pretendard",
+                  "fontSize": 24,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "icon_font",
+                  "id": "ZlGQc",
+                  "name": "settingsBtn",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontName": "settings",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "#636E72"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "6RkYQ",
+              "name": "levelScore",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Hetie",
+                  "name": "levelInfo",
+                  "fill": "#2D3436",
+                  "content": "LEVEL 1",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "r3vL7",
+                  "name": "scoreInfo",
+                  "fill": "#636E72",
+                  "content": "Score: 0 / 500",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "WWFYV",
+              "name": "progressBar",
+              "width": "fill_container",
+              "height": 8,
+              "fill": "#E8E8E8",
+              "cornerRadius": 4,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "RnuqH",
+                  "name": "progressFill",
+                  "width": "fit_content(0)",
+                  "height": 8,
+                  "fill": "#6C5CE7",
+                  "cornerRadius": 4
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "wjplA",
+              "name": "movesRow",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "gzIRU",
+                  "name": "emptyInfo",
+                  "fill": "#636E72",
+                  "content": "Empty: 2/5",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "KAhDE",
+                  "name": "movesInfo",
+                  "fill": "#636E72",
+                  "content": "Moves: 0 / 25",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "agw92",
+          "x": 0,
+          "y": 140,
+          "name": "gameArea",
+          "width": 360,
+          "height": 520,
+          "layout": "none",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "oJ9hA",
+              "x": 280,
+              "y": 10,
+              "name": "helperChar",
+              "fill": "#FD79A8",
+              "width": 60,
+              "height": 60
+            },
+            {
+              "type": "frame",
+              "id": "IW10E",
+              "x": 30,
+              "y": 80,
+              "name": "plate1",
+              "width": 70,
+              "height": 70,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "6yIFa",
+                  "x": 5,
+                  "y": 0,
+                  "name": "plateBg1",
+                  "fill": "#FFFFFF",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "type": "ellipse",
+                  "id": "e3fzZ",
+                  "x": 25,
+                  "y": 30,
+                  "name": "cake1",
+                  "fill": "#E74C3C",
+                  "width": 20,
+                  "height": 20
+                },
+                {
+                  "type": "path",
+                  "id": "fkPxs",
+                  "x": 0,
+                  "y": 0,
+                  "name": "sparkle1",
+                  "fill": "#FDCB6E",
+                  "width": 0,
+                  "height": 0
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "nQg0P",
+              "x": 110,
+              "y": 80,
+              "name": "plate2",
+              "width": 70,
+              "height": 70,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "T4zvs",
+                  "x": 5,
+                  "y": 0,
+                  "name": "plateBg2",
+                  "fill": "#FFFFFF",
+                  "width": 60,
+                  "height": 60
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "0jEGT",
+              "x": 190,
+              "y": 80,
+              "name": "plate3",
+              "width": 70,
+              "height": 70,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "dnFKD",
+                  "x": 5,
+                  "y": 0,
+                  "name": "plateBg3",
+                  "fill": "#FFFFFF",
+                  "width": 60,
+                  "height": 60
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "FCVDm",
+              "x": 270,
+              "y": 80,
+              "name": "plate4",
+              "width": 70,
+              "height": 70,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "b8iTO",
+                  "x": 5,
+                  "y": 0,
+                  "name": "plateBg4",
+                  "fill": "#FFFFFF",
+                  "width": 60,
+                  "height": 60
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "A8prj",
+              "x": 70,
+              "y": 170,
+              "name": "plate5",
+              "width": 70,
+              "height": 70,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "X7kUM",
+                  "x": 5,
+                  "y": 0,
+                  "name": "plateBg5",
+                  "fill": "#FFFFFF",
+                  "width": 60,
+                  "height": 60
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "JZcxi",
+              "x": 150,
+              "y": 170,
+              "name": "plate6",
+              "width": 70,
+              "height": 70,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "Xm957",
+                  "x": 5,
+                  "y": 0,
+                  "name": "plateBg6",
+                  "fill": "#FFFFFF",
+                  "width": 60,
+                  "height": 60
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "PZdOw",
+          "x": 0,
+          "y": 660,
+          "name": "actionBar",
+          "width": 360,
+          "height": 100,
+          "fill": "#FFFFFF",
+          "cornerRadius": 24,
+          "gap": 16,
+          "padding": 20,
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "rURZg",
+              "name": "undoBtn",
+              "width": 56,
+              "height": 56,
+              "fill": "#FDCB6E",
+              "cornerRadius": 28,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "DUmTG",
+                  "x": 16,
+                  "y": 16,
+                  "name": "undoIcon",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontName": "undo",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "LcXWz",
+              "name": "shuffleBtn",
+              "width": 56,
+              "height": 56,
+              "fill": "#74B9FF",
+              "cornerRadius": 28,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "TMXYu",
+                  "x": 16,
+                  "y": 16,
+                  "name": "shuffleIcon",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontName": "shuffle",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "3UO2Y",
+              "name": "restartBtn",
+              "width": 56,
+              "height": 56,
+              "fill": "#FF7675",
+              "cornerRadius": 28,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "KV4LV",
+                  "x": 16,
+                  "y": 16,
+                  "name": "restartIcon",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontName": "refresh",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "#FFFFFF"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "AGZfs",
+              "name": "hintBtn",
+              "width": 56,
+              "height": 56,
+              "fill": "#55EFC4",
+              "cornerRadius": 28,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "kKvLw",
+                  "x": 16,
+                  "y": 16,
+                  "name": "hintIcon",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontName": "lightbulb",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "#FFFFFF"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "Y6Mnr",
+      "x": 0,
+      "y": 0,
+      "name": "끼리끼리릭 - Victory",
+      "width": 360,
+      "height": 800,
+      "fill": "#FFF5E6",
+      "layout": "none",
+      "children": [
+        {
+          "type": "frame",
+          "id": "NZylT",
+          "x": 0,
+          "y": 0,
+          "name": "victoryOverlay",
+          "width": 360,
+          "height": 800,
+          "fill": "rgba(0,0,0,0.5)"
+        },
+        {
+          "type": "frame",
+          "id": "YyRfW",
+          "x": 30,
+          "y": 200,
+          "name": "victoryModal",
+          "width": 300,
+          "height": 400,
+          "fill": "#FFFFFF",
+          "cornerRadius": 24,
+          "layout": "vertical",
+          "gap": 20,
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "id": "LE3k6",
+              "name": "victoryTitle",
+              "fill": "#6C5CE7",
+              "content": "LEVEL COMPLETE!",
+              "fontFamily": "Inter",
+              "fontSize": 28,
+              "fontWeight": "700"
+            },
+            {
+              "type": "ellipse",
+              "id": "jVpUi",
+              "name": "victoryChar",
+              "fill": "#FD79A8",
+              "width": 100,
+              "height": 100
+            },
+            {
+              "type": "text",
+              "id": "JrJmn",
+              "name": "star1",
+              "content": "⭐",
+              "fontFamily": "Inter",
+              "fontSize": 40,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "HW0GA",
+              "name": "star2",
+              "content": "⭐",
+              "fontFamily": "Inter",
+              "fontSize": 40,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "mKogW",
+              "name": "star3",
+              "content": "⭐",
+              "fontFamily": "Inter",
+              "fontSize": 40,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "7Yex4",
+              "name": "victoryScore",
+              "fill": "#2D3436",
+              "content": "Score: 500",
+              "fontFamily": "Inter",
+              "fontSize": 20,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "7l39B",
+              "name": "victoryButtons",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "un9CA",
+                  "name": "replayBtn",
+                  "width": 120,
+                  "height": 48,
+                  "fill": "#FF7675",
+                  "cornerRadius": 24,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "imcLG",
+                      "name": "replayText",
+                      "fill": "#FFFFFF",
+                      "content": "REPLAY",
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "b1xGq",
+                  "name": "nextBtn",
+                  "width": 120,
+                  "height": 48,
+                  "fill": "#6C5CE7",
+                  "cornerRadius": 24,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tIZeO",
+                      "name": "nextText",
+                      "fill": "#FFFFFF",
+                      "content": "NEXT",
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "zLu4z",
+      "x": 0,
+      "y": 0,
+      "name": "끼리끼리릭 - Level Select",
+      "width": 360,
+      "height": 800,
+      "fill": "#FFF5E6",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "WEMil",
+          "name": "levelHeader",
+          "width": "fill_container",
+          "height": 120,
+          "fill": "#FFFFFF",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "VIvnE",
+              "name": "levelTitleRow",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "eb5p9",
+                  "name": "levelBackBtn",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontName": "arrow_back",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "#636E72"
+                },
+                {
+                  "type": "text",
+                  "id": "J22IM",
+                  "name": "levelTitle",
+                  "fill": "#6C5CE7",
+                  "content": "레벨 선택",
+                  "fontFamily": "Inter",
+                  "fontSize": 24,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "MBvdJ",
+              "name": "levelPageInfo",
+              "fill": "#636E72",
+              "content": "Page 1 / 100",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "vW7oa",
+          "name": "levelGrid",
+          "width": "fill_container",
+          "height": 600,
+          "gap": 10,
+          "padding": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "GaQh4",
+              "name": "level1",
+              "width": 56,
+              "height": 56,
+              "fill": "#6C5CE7",
+              "cornerRadius": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "BbJRg",
+                  "name": "level1Text",
+                  "fill": "#FFFFFF",
+                  "content": "1",
+                  "fontFamily": "Inter",
+                  "fontSize": 18,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ouOhg",
+              "name": "level2",
+              "width": 56,
+              "height": 56,
+              "fill": "#6C5CE7",
+              "cornerRadius": 12
+            },
+            {
+              "type": "frame",
+              "id": "Q4c74",
+              "name": "level3",
+              "width": 56,
+              "height": 56,
+              "fill": "#6C5CE7",
+              "cornerRadius": 12
+            },
+            {
+              "type": "frame",
+              "id": "JMmCn",
+              "name": "level4",
+              "width": 56,
+              "height": 56,
+              "fill": "#6C5CE7",
+              "cornerRadius": 12
+            },
+            {
+              "type": "frame",
+              "id": "OuAOR",
+              "name": "level5",
+              "width": 56,
+              "height": 56,
+              "fill": "#6C5CE7",
+              "cornerRadius": 12
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Ke2WP",
+          "name": "levelNav",
+          "width": "fill_container",
+          "height": 80,
+          "fill": "#FFFFFF",
+          "padding": 20,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "cpTZu",
+              "name": "prevBtn",
+              "width": 80,
+              "height": 40,
+              "fill": "#DFE6E9",
+              "cornerRadius": 20,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "uHlVH",
+                  "name": "prevText",
+                  "fill": "#636E72",
+                  "content": "Prev",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "v5gpS",
+              "name": "nextBtn",
+              "width": 80,
+              "height": 40,
+              "fill": "#6C5CE7",
+              "cornerRadius": 20,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "V10yr",
+                  "name": "nextText",
+                  "fill": "#FFFFFF",
+                  "content": "Next",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+prompt = """SuperGemini Framework Command: /sg:cleanup
+
+
+
+# /sg:cleanup - Code and Project Cleanup
+
+## Purpose
+Systematically clean up code, remove dead code, optimize imports, and improve project structure.
+
+## Usage
+```
+/sg:cleanup [target] [--type code|imports|files|all] [--safe|--aggressive]
+```
+
+## Arguments
+- `target` - Files, directories, or entire project to clean
+- `--type` - Cleanup type (code, imports, files, all)
+- `--safe` - Conservative cleanup (default)
+- `--aggressive` - More thorough cleanup with higher risk
+- `--dry-run` - Preview changes without applying them
+
+## Execution
+1. Analyze target for cleanup opportunities
+2. Identify dead code, unused imports, and redundant files
+3. Create cleanup plan with risk assessment
+4. Execute cleanup operations with appropriate safety measures
+5. Validate changes and report cleanup results
+
+When handling flags:
+- --seq: Activate sequential-thinking MCP server for systematic analysis
+- --c7: Activate context7 MCP server for documentation lookup
+- --magic: Activate magic MCP server for UI components
+- --verbose: Provide detailed output
+- --quiet: Minimize output
+"""
+
+description = "Clean up code, remove dead code, and optimize project structure"

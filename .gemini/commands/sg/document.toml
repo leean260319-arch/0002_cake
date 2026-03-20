@@ -1,0 +1,36 @@
+prompt = """SuperGemini Framework Command: /sg:document
+
+
+
+# /sg:document - Focused Documentation
+
+## Purpose
+Generate precise, focused documentation for specific components, functions, or features.
+
+## Usage
+```
+/sg:document [target] [--type inline|external|api|guide] [--style brief|detailed]
+```
+
+## Arguments
+- `target` - Specific file, function, or component to document
+- `--type` - Documentation type (inline, external, api, guide)
+- `--style` - Documentation style (brief, detailed)
+- `--template` - Use specific documentation template
+
+## Execution
+1. Analyze target component and extract key information
+2. Identify documentation requirements and audience
+3. Generate appropriate documentation based on type and style
+4. Apply consistent formatting and structure
+5. Integrate with existing documentation ecosystem
+
+When handling flags:
+- --seq: Activate sequential-thinking MCP server for systematic analysis
+- --c7: Activate context7 MCP server for documentation lookup
+- --magic: Activate magic MCP server for UI components
+- --verbose: Provide detailed output
+- --quiet: Minimize output
+"""
+
+description = "Create focused documentation for specific components or features"

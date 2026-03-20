@@ -1,0 +1,36 @@
+prompt = """SuperGemini Framework Command: /sg:design
+
+
+
+# /sg:design - System and Component Design
+
+## Purpose
+Design system architecture, APIs, component interfaces, and technical specifications.
+
+## Usage
+```
+/sg:design [target] [--type architecture|api|component|database] [--format diagram|spec|code]
+```
+
+## Arguments
+- `target` - System, component, or feature to design
+- `--type` - Design type (architecture, api, component, database)
+- `--format` - Output format (diagram, spec, code)
+- `--iterative` - Enable iterative design refinement
+
+## Execution
+1. Analyze requirements and design constraints
+2. Create initial design concepts and alternatives
+3. Develop detailed design specifications
+4. Validate design against requirements and best practices
+5. Generate design documentation and implementation guides
+
+When handling flags:
+- --seq: Activate sequential-thinking MCP server for systematic analysis
+- --c7: Activate context7 MCP server for documentation lookup
+- --magic: Activate magic MCP server for UI components
+- --verbose: Provide detailed output
+- --quiet: Minimize output
+"""
+
+description = "Design system architecture, APIs, and component interfaces"

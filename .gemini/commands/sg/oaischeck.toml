@@ -1,0 +1,21 @@
+# Gemini command definition for oaischeck
+
+# The command the user will type.
+command = "/oaischeck"
+
+# A brief description of what the command does.
+description = "Runs ruff formatter and linter checks on a specified path (defaults to 'oais')."
+
+# The handler for this command. 'shell' means it will execute a shell command.
+handler = "shell"
+
+# The command to execute. 
+# The {args} placeholder will be replaced by any arguments the user provides.
+# For example, /oaischeck src -> uv run python gemini_scripts/oaischeck.py src
+script_command = "uv run python gemini_scripts/oaischeck.py {args}"
+
+# Category for grouping commands.
+category = "OAIS"
+
+# Help text for the command.
+help_text = "Usage: /oaischeck [path]\n\nRuns ruff format --check and ruff check on the specified path.\nIf no path is provided, it defaults to the 'oais' directory."

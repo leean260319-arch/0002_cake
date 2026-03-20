@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude mcp add:*)",
+      "Bash(python:*)",
+      "mcp__context7__resolve-library-id",
+      "Bash(pipenv --version)",
+      "Bash(pipenv:*)",
+      "Bash(mkdir:*)",
+      "Bash(uv:*)",
+      "Bash(cat:*)"
+    ],
+    "deny": []
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "desktop-commander",
+    "sequential-thinking",
+    "Office-PowerPoint-MCP-Server",
+    "context7-mcp",
+    "docfork-mcp",
+    "exa",
+    "paperswithcode",
+    "playwright-mcp",
+    "arxiv-paper-mcp",
+    "huggingface-mcp-server",
+    "mcpsemanticscholar",
+    "google"
+  ]
+}
